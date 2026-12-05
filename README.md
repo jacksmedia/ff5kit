@@ -38,6 +38,8 @@ Crawler checks (run with node directly):
 node scripts/parity-crawl.mjs <RPGe rom> <ffv-decomp/generated-data>  # facts vs the Python crawler
 node scripts/names-diff.mjs <rom> [out.tsv] [ffv_event_switches json]  # new names vs shipped labels
 node scripts/test-relocate.mjs <RPGe rom>     # hack override layer on a synthetic moved table
+node scripts/test-search.mjs <RPGe rom>       # search: names, ids, kind prefixes, addresses, your labels
+node scripts/test-labels.mjs                  # label store: merge rules on import, per-definition sets
 node scripts/build-anchors.mjs <RPGe rom>     # regenerate src/lib/rom/anchors.json
 ```
 
@@ -60,6 +62,11 @@ src/lib/
   rom/load.ts           header strip, CRC match, decode
   rom/objects.ts        typed helpers over the ff6tools object graph
   rom/relocate.ts       hacks: tables moved (followed when safe) and table reads hooked
+  entities.ts           the kinds of thing you can open (event, trigger, npc, switch, map, battle, dialog)
+  search/index.ts       one flat index of names, labels, dialog and byte ranges; scoring
+  tiers.ts              what each naming tier means and how far to trust it
+  stores/labels.ts      your labels and notes in localStorage, export/import as JSON
+  components/detail/    one view per kind, linked to each other
   crawl/facts.ts        crawler part 1: facts and reverse links (who sets/checks/calls what)
   crawl/names.ts        crawler part 2: names with a tier and a reason for each
   crawl/text.ts         dialog text cleanup and snippets

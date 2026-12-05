@@ -57,6 +57,8 @@ export interface Names {
 	triggers: (Name | null)[];
 	battleGroupsEvent: (Name | null)[];
 	battleGroupsRandom: (Name | null)[];
+	/** Map names, from map-names.json or the definition's table. */
+	maps: Name[];
 }
 
 // Thresholds from name_event_switches.py / improve_event_names.py.
@@ -83,9 +85,13 @@ function stringAt(rom: any, table: string, i: number): string | undefined {
 	}
 }
 
-/** A dialog snippet in quotes, without doubling quotes the dialog already has. */
+/**
+ * A dialog snippet in quotes, without doubling quotes the dialog already has. Quotes inside
+ * the text become single quotes: "Obtained 'Corna Jar'!", not "Obtained "Corna Jar"!".
+ */
 function quote(text: string, max: number): string {
-	return `"${snippet(text.replace(/^["'\s]+|["\s]+$/g, ''), max)}"`;
+	const inner = text.replace(/^["'\s]+|["\s]+$/g, '').replace(/"/g, "'");
+	return `"${snippet(inner, max)}"`;
 }
 
 /** Number duplicate auto names "(1)", "(2)", ... in id order. Human names are left alone. */
@@ -463,7 +469,10 @@ export function nameAll(rom: any, facts: Facts, data: NameData): Names {
 		return make(monsters, map ? 'map+monsters' : 'monsters', why, map);
 	});
 
-	const names: Names = { events, npcs, eventSwitches, triggers, battleGroupsEvent, battleGroupsRandom };
-	for (const list of Object.values(names)) dedupe(list);
+	const maps = facts.maps.map((m) =>
+		make(mapName(m.id), 'map-list', data.mapNames?.[m.id] ? 'map name list (map-names.json)' : "definition's map table")
+	);
+	const names: Names = { events, npcs, eventSwitches, triggers, battleGroupsEvent, battleGroupsRandom, maps };
+	for (const [key, list] of Object.entries(names)) if (key !== 'maps') dedupe(list);
 	return names;
 }

@@ -11,6 +11,8 @@ export interface Analysis {
 	facts: Facts;
 	names: Names;
 	ms: number;
+	/** Tables a hack moved that the loader didn't follow; text from them isn't trusted. */
+	unreliable: Set<string>;
 }
 
 /** unreliable: tables a hack moved that the loader didn't follow. */
@@ -18,7 +20,7 @@ export function analyze(rom: any, unreliable?: Set<string>): Analysis {
 	const t0 = performance.now();
 	const facts = crawl(rom);
 	const names = nameAll(rom, facts, { human, mapNames: mapNames.maps, unreliable });
-	return { facts, names, ms: Math.round(performance.now() - t0) };
+	return { facts, names, ms: Math.round(performance.now() - t0), unreliable: unreliable ?? new Set() };
 }
 
 export function countNamed(list: (Name | null)[]): number {

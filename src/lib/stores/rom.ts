@@ -3,6 +3,7 @@ import { base } from '$app/paths';
 import { loadRom, UnknownRomError, type LoadedRom } from '$lib/rom/load.ts';
 import { DEFINITIONS, type DefinitionInfo } from '$lib/rom/definitions.ts';
 import { analyze, type Analysis } from '$lib/crawl/analyze.ts';
+import { labels } from './labels.ts';
 
 export type RomState =
 	| { status: 'empty' }
@@ -44,6 +45,7 @@ function createRomStore() {
 		try {
 			const loaded = await loadRom(fileName, bytes, fetchDefinition, fallback);
 			if (gen !== generation) return;
+			labels.use(loaded.info.definition.key);
 			set({ status: 'ready', loaded, analysis: null });
 			// Paint the ROM info first; the crawl takes about a second.
 			await new Promise((r) => setTimeout(r, 30));

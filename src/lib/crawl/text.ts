@@ -36,6 +36,24 @@ export function cleanDialog(text: string, characters: string[]): string {
 		.trim();
 }
 
+/** Dialog for reading in full: line and page breaks kept, control codes filled in or dropped. */
+export function dialogLines(text: string, characters: string[]): string {
+	return text
+		.replace(/\\char0(\d)/g, (_, n) => characters[Number(n)] ?? '?')
+		.replace(/\\page/g, '\n\n')
+		.replace(/\\wait\[[^\]]*\]?|\\wait|\\0/g, '')
+		.replace(/\\gp/g, '[gil]')
+		.replace(/\\item/g, '[item]')
+		.replace(/\\spell/g, '[spell]')
+		.replace(/\\n/g, '\n')
+		.replace(/[‘’]/g, "'")
+		.replace(/[“”]/g, '"')
+		.replace(/[ \t]+/g, ' ')
+		.replace(/ ?\n ?/g, '\n')
+		.replace(/\n{3,}/g, '\n\n')
+		.trim();
+}
+
 /** Cut to at most `max` characters, at a word boundary when one is close, and mark the cut. */
 export function snippet(text: string, max: number): string {
 	if (text.length <= max) return text;

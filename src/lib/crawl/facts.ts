@@ -131,6 +131,12 @@ export interface Facts {
 	npcPlacements: Map<number, Placement[]>;
 	/** Event -> trigger / NPC scripts that can run it. */
 	eventRunBy: Map<number, { kind: 'trigger' | 'npc'; id: number }[]>;
+	/** Dialog -> events that show it directly, and NPCs that list it. */
+	dialogShownBy: Map<number, { kind: 'event' | 'npc'; id: number }[]>;
+	/** Map -> exits from other maps that lead to it. */
+	mapEntrancesTo: Map<number, { map: number; x: number; y: number }[]>;
+	/** Event -> maps it sends the party to are in EventFacts; this is map -> events that go there. */
+	mapReachedBy: Map<number, number[]>;
 }
 
 const v = (cmd: any, key: string): number => cmd[key]?.value;
@@ -327,14 +333,20 @@ export function crawl(rom: any): Facts {
 		callers: new Map(),
 		triggerPlacements: new Map(),
 		npcPlacements: new Map(),
-		eventRunBy: new Map()
+		eventRunBy: new Map(),
+		dialogShownBy: new Map(),
+		mapEntrancesTo: new Map(),
+		mapReachedBy: new Map()
 	};
 
 	for (const e of events) {
 		for (const s of e.switchSets) push(facts.switchSetters, s.id, { event: e.id, state: s.state });
 		for (const s of e.npcSwitchSets) push(facts.npcSwitchSetters, s.id, { event: e.id, state: s.state });
 		for (const c of e.calls) push(facts.callers, c, e.id);
+		for (const r of e.dialogRefs) if (r.kind !== 'npc') push(facts.dialogShownBy, r.id, { kind: 'event' as const, id: e.id });
+		for (const m of new Set(e.mapChanges)) push(facts.mapReachedBy, m, e.id);
 	}
+	for (const s of npcScripts) for (const d of new Set(s.dialogs)) push(facts.dialogShownBy, d, { kind: 'npc' as const, id: s.id });
 	const scan = (kind: 'trigger' | 'npc', scripts: ScriptFacts[]) => {
 		for (const s of scripts) {
 			for (const b of s.blocks) {
@@ -350,6 +362,7 @@ export function crawl(rom: any): Facts {
 	for (const m of maps) {
 		for (const t of m.eventTriggers) push(facts.triggerPlacements, t.trigger, { map: m.id, x: t.x, y: t.y });
 		for (const n of m.npcs) push(facts.npcPlacements, n.script, { map: m.id, x: n.x, y: n.y });
+		for (const e of m.entrances) push(facts.mapEntrancesTo, e.destMap, { map: m.id, x: e.x, y: e.y });
 	}
 	return facts;
 }
