@@ -179,8 +179,15 @@ const explained = pyEvents.filter((e) => {
 const unexplained = explained.filter(
 	(e) => !(inSync(e.id) && (hasMapBackground(e.id) || hasEarlyEnd(e.id) || e.id === pyEvents.length - 1))
 );
-console.log(`
-event disagreements: ${explained.length}, unexplained: ${unexplained.length}${unexplained.length ? ' -> ' + unexplained.map((e) => e.id).join(' ') : ''}`);
+console.log(
+	`\nevent disagreements: ${explained.length}, unexplained: ${unexplained.length}` +
+		(unexplained.length ? ' -> ' + unexplained.map((e) => e.id).join(' ') : '')
+);
+console.log(
+	`  by cause: mapBackground ${explained.filter((e) => hasMapBackground(e.id)).length},` +
+		` early end only ${explained.filter((e) => !hasMapBackground(e.id) && hasEarlyEnd(e.id)).length},` +
+		` last-event size ${explained.filter((e) => e.id === pyEvents.length - 1).length}`
+);
 
 const allOk = results.every((r) => r.ok === r.total);
 console.log(allOk ? '\nfull parity' : '\nsee DIFF lines above');
