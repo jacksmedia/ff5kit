@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { loadRom } from '../src/lib/rom/load.ts';
 import { DEFINITIONS } from '../src/lib/rom/definitions.ts';
+import { crawl } from '../src/lib/crawl/facts.ts';
 import {
 	addressInfo,
 	fileToSnes,
@@ -87,6 +88,37 @@ for (const path of process.argv.slice(2)) {
 	console.log(`  decoded ${commands} event commands, ${highSwitch} touch switches 256-511`);
 	check('event scripts decoded without errors', errors, 0);
 	check('FF5Script delegate produced switches >= 256', highSwitch > 0, true);
+
+	// Every non-empty event should decode to an 'end' landing exactly on its last byte.
+	// A decoder that lost its place (unknown opcode, wrong length) won't.
+	// On a hack read with the RPGe definition this can legitimately fail where the hack
+	// changed things, so there it's a warning that names the events instead of a failure.
+	let empty = 0;
+	const outOfSync = [];
+	for (let i = 0; i < rom.eventScript.arrayLength; i++) {
+		const s = rom.eventScript.item(i);
+		const len = s.range.end - s.range.begin;
+		if (len === 0) { empty++; continue; }
+		const last = s.command[s.command.length - 1];
+		if (!(last?.key === 'end' && last.range.end === len)) outOfSync.push(i);
+	}
+	console.log(`  ${empty} empty event slots`);
+	if (info.exactMatch) {
+		check('non-empty events decode in sync', outOfSync.length, 0);
+	} else if (outOfSync.length) {
+		console.log(`  warn events not in sync with the RPGe layout (hack differs here): ${outOfSync.join(' ')}`);
+	} else {
+		console.log('  ok   non-empty events decode in sync (hack fits the RPGe layout)');
+	}
+
+	const t0 = performance.now();
+	const facts = crawl(rom);
+	const ms = Math.round(performance.now() - t0);
+	const setters = [...facts.switchSetters.keys()].length;
+	const checked = [...facts.switchCheckers.keys()].length;
+	const exits = facts.maps.reduce((n, m) => n + m.entrances.length, 0);
+	console.log(`  crawl: ${ms} ms, ${setters} switches set by events, ${checked} checked by scripts, ${exits} map exits`);
+	check('crawl found map exits', exits > 1000, true);
 
 	const s16 = rom.eventScript.item(16);
 	console.log(`  event 16 "${rom.stringTable.eventScript.string[16]?.fString()}" at ${formatSnes(fileToSnes(s16.range.begin + rom.eventScript.range.begin, 'hiROM'))}:`);
