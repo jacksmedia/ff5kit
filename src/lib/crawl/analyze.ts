@@ -4,8 +4,8 @@
 
 import { crawl, type Facts } from './facts.ts';
 import { nameAll, type Name, type Names } from './names.ts';
-import human from './human-names.json';
-import mapNames from './map-names.json';
+import human from './human-names.json' with { type: 'json' };
+import mapNames from './map-names.json' with { type: 'json' };
 
 export interface Analysis {
 	facts: Facts;
@@ -13,10 +13,11 @@ export interface Analysis {
 	ms: number;
 }
 
-export function analyze(rom: any): Analysis {
+/** unreliable: tables a hack moved that the loader didn't follow. */
+export function analyze(rom: any, unreliable?: Set<string>): Analysis {
 	const t0 = performance.now();
 	const facts = crawl(rom);
-	const names = nameAll(rom, facts, { human, mapNames: mapNames.maps });
+	const names = nameAll(rom, facts, { human, mapNames: mapNames.maps, unreliable });
 	return { facts, names, ms: Math.round(performance.now() - t0) };
 }
 

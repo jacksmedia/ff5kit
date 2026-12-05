@@ -1,0 +1,1318 @@
+{
+	"source": "scripts/build-anchors.mjs on FF5 RPGe 1.1 (CRC32 17444605)",
+	"note": "site = file offset of the opcode; before = context bytes then the opcode; after = bytes after the 3-byte operand",
+	"anchors": [
+		{
+			"table": "triggerScript",
+			"part": "pointerTable",
+			"addr": 14213248,
+			"site": 1132,
+			"before": "2840c220bf",
+			"after": "8523bf"
+		},
+		{
+			"table": "triggerScript",
+			"part": "pointerTable",
+			"addr": 14213248,
+			"site": 1150,
+			"before": "e220a623bf",
+			"after": "c9ffd0"
+		},
+		{
+			"table": "triggerScript",
+			"part": "pointerTable",
+			"addr": 14213248,
+			"site": 1512,
+			"before": "05a623e8bf",
+			"after": "c9ffd0"
+		},
+		{
+			"table": "eventTriggers",
+			"part": "pointerTable",
+			"addr": 13509632,
+			"site": 1615,
+			"before": "24ce8523bf",
+			"after": "aae423"
+		},
+		{
+			"table": "eventTriggers",
+			"part": "pointerTable",
+			"addr": 13509632,
+			"site": 1627,
+			"before": "29add80adf",
+			"after": "f0098a"
+		},
+		{
+			"table": "entranceTriggers",
+			"part": "pointerTable",
+			"addr": 13514432,
+			"site": 1686,
+			"before": "36ce8523bf",
+			"after": "aae423"
+		},
+		{
+			"table": "entranceTriggers",
+			"part": "pointerTable",
+			"addr": 13514432,
+			"site": 1701,
+			"before": "07add80adf",
+			"after": "f0098a"
+		},
+		{
+			"table": "mapTreasures",
+			"part": "range",
+			"addr": 13709312,
+			"site": 3450,
+			"before": "add40aaabf",
+			"after": "29ff00"
+		},
+		{
+			"table": "treasurePointers",
+			"part": "range",
+			"addr": 13709312,
+			"site": 3450,
+			"before": "add40aaabf",
+			"after": "29ff00"
+		},
+		{
+			"table": "treasureProperties",
+			"part": "range",
+			"addr": 13709840,
+			"site": 3512,
+			"before": "f01cb01abf",
+			"after": "c575d0"
+		},
+		{
+			"table": "treasureProperties",
+			"part": "range",
+			"addr": 13709840,
+			"site": 3583,
+			"before": "0a0a850dbf",
+			"after": "29ff00"
+		},
+		{
+			"table": "mapSpriteFrame",
+			"part": "range",
+			"addr": 12593813,
+			"site": 8128,
+			"before": "09a513187f",
+			"after": "38e908"
+		},
+		{
+			"table": "mapSpriteFrame",
+			"part": "range",
+			"addr": 12593813,
+			"site": 8682,
+			"before": "a904850abf",
+			"after": "186970"
+		},
+		{
+			"table": "mapSpriteFrame",
+			"part": "range",
+			"addr": 12593813,
+			"site": 9388,
+			"before": "09faa4c7bf",
+			"after": "1865c5"
+		},
+		{
+			"table": "npcScript",
+			"part": "pointerTable",
+			"addr": 13500416,
+			"site": 12188,
+			"before": "7f140aaabf",
+			"after": "852385"
+		},
+		{
+			"table": "npcScript",
+			"part": "pointerTable",
+			"addr": 13500416,
+			"site": 12208,
+			"before": "e220a623bf",
+			"after": "c9f0f0"
+		},
+		{
+			"table": "npcScript",
+			"part": "pointerTable",
+			"addr": 13500416,
+			"site": 12246,
+			"before": "e426f00dbf",
+			"after": "99d613"
+		},
+		{
+			"table": "npcScript",
+			"part": "pointerTable",
+			"addr": 13500416,
+			"site": 12265,
+			"before": "e220a629bf",
+			"after": "c9ffd0"
+		},
+		{
+			"table": "npcScript",
+			"part": "pointerTable",
+			"addr": 13500416,
+			"site": 12601,
+			"before": "30a629e8bf",
+			"after": "c9ffd0"
+		},
+		{
+			"table": "npcProperties",
+			"part": "pointerTable",
+			"addr": 13523392,
+			"site": 16031,
+			"before": "0c110aaabf",
+			"after": "85e7a5"
+		},
+		{
+			"table": "npcProperties",
+			"part": "pointerTable",
+			"addr": 13523392,
+			"site": 16052,
+			"before": "0c110aaabf",
+			"after": "85e7bf"
+		},
+		{
+			"table": "npcProperties",
+			"part": "pointerTable",
+			"addr": 13523392,
+			"site": 16063,
+			"before": "c259ce38ff",
+			"after": "8d0442"
+		},
+		{
+			"table": "npcProperties",
+			"part": "pointerTable",
+			"addr": 13523392,
+			"site": 16229,
+			"before": "7b14c220bf",
+			"after": "29ff3f"
+		},
+		{
+			"table": "characterProperties",
+			"part": "range",
+			"addr": 13725696,
+			"site": 18684,
+			"before": "f760a606bf",
+			"after": "9d0005"
+		},
+		{
+			"table": "worldPaletteAssignments",
+			"part": "range",
+			"addr": 13629888,
+			"site": 19312,
+			"before": "a623a406bf",
+			"after": "997318"
+		},
+		{
+			"table": "worldGraphics",
+			"part": "range",
+			"addr": 14385152,
+			"site": 19348,
+			"before": "23a00000bf",
+			"after": "850ae8"
+		},
+		{
+			"table": "worldTileProperties",
+			"part": "range",
+			"addr": 13625856,
+			"site": 22096,
+			"before": "e220a406bf",
+			"after": "998611"
+		},
+		{
+			"table": "worldPalettes",
+			"part": "range",
+			"addr": 13630656,
+			"site": 22278,
+			"before": "ebaaa406bf",
+			"after": "99000c"
+		},
+		{
+			"table": "mapPalettes",
+			"part": "range",
+			"addr": 12827392,
+			"site": 22759,
+			"before": "06a8e220bf",
+			"after": "99000c"
+		},
+		{
+			"table": "mapGraphics",
+			"part": "pointerTable",
+			"addr": 14429572,
+			"site": 22822,
+			"before": "eb0a0aaabf",
+			"after": "186924"
+		},
+		{
+			"table": "mapGraphics",
+			"part": "pointerTable",
+			"addr": 14429572,
+			"site": 22930,
+			"before": "eb0a0aaabf",
+			"after": "186924"
+		},
+		{
+			"table": "mapGraphics",
+			"part": "pointerTable",
+			"addr": 14429572,
+			"site": 23040,
+			"before": "034a4aaabf",
+			"after": "186924"
+		},
+		{
+			"table": "mapGraphicsLayer3",
+			"part": "pointerTable",
+			"addr": 14417920,
+			"site": 23150,
+			"before": "fc4aebaabf",
+			"after": "186924"
+		},
+		{
+			"table": "mapProperties",
+			"part": "range",
+			"addr": 13540352,
+			"site": 23311,
+			"before": "3421a406bf",
+			"after": "990c11"
+		},
+		{
+			"table": "mapColorMath",
+			"part": "range",
+			"addr": 12606392,
+			"site": 23406,
+			"before": "186508aabf",
+			"after": "8548a5"
+		},
+		{
+			"table": "mapTreasures",
+			"part": "range",
+			"addr": 13709312,
+			"site": 23747,
+			"before": "add40aaabf",
+			"after": "29ff00"
+		},
+		{
+			"table": "treasurePointers",
+			"part": "range",
+			"addr": 13709312,
+			"site": 23747,
+			"before": "add40aaabf",
+			"after": "29ff00"
+		},
+		{
+			"table": "treasureProperties",
+			"part": "range",
+			"addr": 13709840,
+			"site": 23816,
+			"before": "0a0a850dbf",
+			"after": "29ff00"
+		},
+		{
+			"table": "worldLayouts",
+			"part": "pointerTable",
+			"addr": 13623296,
+			"site": 27086,
+			"before": "186523aabf",
+			"after": "8523e0"
+		},
+		{
+			"table": "worldLayouts",
+			"part": "pointerTable",
+			"addr": 13623296,
+			"site": 27097,
+			"before": "0008900bbf",
+			"after": "c90080"
+		},
+		{
+			"table": "mapLayouts",
+			"part": "pointerTable",
+			"addr": 13303808,
+			"site": 27360,
+			"before": "f015e8e8bf",
+			"after": "cacadf"
+		},
+		{
+			"table": "mapLayouts",
+			"part": "pointerTable",
+			"addr": 13303808,
+			"site": 27366,
+			"before": "00cbcacadf",
+			"after": "b002e6"
+		},
+		{
+			"table": "mapLayouts",
+			"part": "pointerTable",
+			"addr": 13303808,
+			"site": 27379,
+			"before": "e888d0ebbf",
+			"after": "8df004"
+		},
+		{
+			"table": "mapTileProperties",
+			"part": "pointerTable",
+			"addr": 13616448,
+			"site": 27467,
+			"before": "0aaac220bf",
+			"after": "186940"
+		},
+		{
+			"table": "mapTilesets",
+			"part": "pointerTable",
+			"addr": 13565952,
+			"site": 27509,
+			"before": "0aaac220bf",
+			"after": "186900"
+		},
+		{
+			"table": "itemNamesLong",
+			"part": "range",
+			"addr": 15161440,
+			"site": 35531,
+			"before": "e2206409bf",
+			"after": "5c112f"
+		},
+		{
+			"table": "mapTitle",
+			"part": "pointerTable",
+			"addr": 13660160,
+			"site": 37548,
+			"before": "0270d038ff",
+			"after": "852c22"
+		},
+		{
+			"table": "mapTitle",
+			"part": "range",
+			"addr": 15138816,
+			"site": 37565,
+			"before": "e220a406bf",
+			"after": "c91ed0"
+		},
+		{
+			"table": "mapTitle",
+			"part": "range",
+			"addr": 15138816,
+			"site": 37592,
+			"before": "1ce8c62cbf",
+			"after": "99001b"
+		},
+		{
+			"table": "mapAnimationProperties",
+			"part": "range",
+			"addr": 12623259,
+			"site": 39645,
+			"before": "00991814bf",
+			"after": "991714"
+		},
+		{
+			"table": "mapAnimationGraphics",
+			"part": "range",
+			"addr": 14654208,
+			"site": 39687,
+			"before": "a62ea406bf",
+			"after": "99000f"
+		},
+		{
+			"table": "eventScript",
+			"part": "pointerTable",
+			"addr": 13120288,
+			"site": 41513,
+			"before": "1865ceaabf",
+			"after": "992611"
+		},
+		{
+			"table": "eventScript",
+			"part": "pointerTable",
+			"addr": 13120288,
+			"site": 41889,
+			"before": "1865dfaabf",
+			"after": "992611"
+		},
+		{
+			"table": "battleGroupEvent",
+			"part": "range",
+			"addr": 13662208,
+			"site": 48467,
+			"before": "e8e8c220bf",
+			"after": "8df004"
+		},
+		{
+			"table": "battleGroupEvent",
+			"part": "range",
+			"addr": 13662208,
+			"site": 48639,
+			"before": "e8e8c220bf",
+			"after": "8df004"
+		},
+		{
+			"table": "mapBattleProbability",
+			"part": "range",
+			"addr": 13665472,
+			"site": 51870,
+			"before": "a506e220bf",
+			"after": "c00000"
+		},
+		{
+			"table": "mapBattleGroups",
+			"part": "range",
+			"addr": 13664256,
+			"site": 51925,
+			"before": "d40a0aaabf",
+			"after": "0a0a0a"
+		},
+		{
+			"table": "battleGroupRandom",
+			"part": "range",
+			"addr": 13658112,
+			"site": 51960,
+			"before": "e8e8c220bf",
+			"after": "8df004"
+		},
+		{
+			"table": "worldBattleProbability",
+			"part": "range",
+			"addr": 13665280,
+			"site": 52122,
+			"before": "18650daabf",
+			"after": "a411f0"
+		},
+		{
+			"table": "worldBattleGroup",
+			"part": "range",
+			"addr": 13662720,
+			"site": 52208,
+			"before": "18650faabf",
+			"after": "0a0a0a"
+		},
+		{
+			"table": "battleGroupRandom",
+			"part": "range",
+			"addr": 13658112,
+			"site": 52243,
+			"before": "e8e8c220bf",
+			"after": "8df004"
+		},
+		{
+			"table": "monsterPaletteUnderwater",
+			"part": "range",
+			"addr": 14260053,
+			"site": 73893,
+			"before": "2940f006bf",
+			"after": "8004bf"
+		},
+		{
+			"table": "monsterPalette",
+			"part": "range",
+			"addr": 13553664,
+			"site": 73899,
+			"before": "97d98004bf",
+			"after": "99897e"
+		},
+		{
+			"table": "monsterGraphicsProperties",
+			"part": "range",
+			"addr": 13939072,
+			"site": 74077,
+			"before": "85766477bf",
+			"after": "857029"
+		},
+		{
+			"table": "monsterGraphicsProperties",
+			"part": "range",
+			"addr": 13939072,
+			"site": 74321,
+			"before": "e220ab60bf",
+			"after": "857029"
+		},
+		{
+			"table": "monsterGraphicsMap",
+			"part": "range",
+			"addr": 13684736,
+			"site": 74556,
+			"before": "0a0a0a186f",
+			"after": "85727b"
+		},
+		{
+			"table": "monsterPalette",
+			"part": "range",
+			"addr": 13553664,
+			"site": 75553,
+			"before": "0aaa7ba8bf",
+			"after": "99897f"
+		},
+		{
+			"table": "monsterGraphicsMap",
+			"part": "range",
+			"addr": 13684736,
+			"site": 75626,
+			"before": "0a0a0a186f",
+			"after": "85767b"
+		},
+		{
+			"table": "battleCommandName",
+			"part": "range",
+			"addr": 14684496,
+			"site": 76346,
+			"before": "a9078570bf",
+			"after": "c9fff0"
+		},
+		{
+			"table": "abilityNameInnateLong",
+			"part": "range",
+			"addr": 15167584,
+			"site": 76381,
+			"before": "a9188570bf",
+			"after": "c9fff0"
+		},
+		{
+			"table": "jobName",
+			"part": "range",
+			"addr": 13719040,
+			"site": 76415,
+			"before": "a9088570bf",
+			"after": "c9fff0"
+		},
+		{
+			"table": "attackNameLong",
+			"part": "range",
+			"addr": 15144832,
+			"site": 76454,
+			"before": "bafea682bf",
+			"after": "c9fff0"
+		},
+		{
+			"table": "spellName",
+			"part": "range",
+			"addr": 13704320,
+			"site": 76488,
+			"before": "bafea682bf",
+			"after": "c9fff0"
+		},
+		{
+			"table": "itemNamesLong",
+			"part": "range",
+			"addr": 15161440,
+			"site": 76546,
+			"before": "a9188570bf",
+			"after": "5c252f"
+		},
+		{
+			"table": "abilityName",
+			"part": "range",
+			"addr": 15141120,
+			"site": 76713,
+			"before": "a9108570bf",
+			"after": "20f12c"
+		},
+		{
+			"table": "monsterSpecialAttackName",
+			"part": "range",
+			"addr": 15152896,
+			"site": 76738,
+			"before": "a9108570bf",
+			"after": "20f12c"
+		},
+		{
+			"table": "abilityNameInnateLong",
+			"part": "range",
+			"addr": 15167584,
+			"site": 76788,
+			"before": "bafea67ebf",
+			"after": "20f12c"
+		},
+		{
+			"table": "battleCommandName",
+			"part": "range",
+			"addr": 14684496,
+			"site": 76808,
+			"before": "a9078570bf",
+			"after": "20f12c"
+		},
+		{
+			"table": "attackNameLong",
+			"part": "range",
+			"addr": 15144832,
+			"site": 76846,
+			"before": "bafea682bf",
+			"after": "20f12c"
+		},
+		{
+			"table": "spellName",
+			"part": "range",
+			"addr": 13704320,
+			"site": 76876,
+			"before": "bafea682bf",
+			"after": "20f12c"
+		},
+		{
+			"table": "attackName",
+			"part": "range",
+			"addr": 15142800,
+			"site": 77756,
+			"before": "bafea682bf",
+			"after": "20ea2d"
+		},
+		{
+			"table": "spellName",
+			"part": "range",
+			"addr": 13704320,
+			"site": 77782,
+			"before": "bafea682bf",
+			"after": "20ea2d"
+		},
+		{
+			"table": "itemNames",
+			"part": "range",
+			"addr": 13702016,
+			"site": 77815,
+			"before": "a9098576bf",
+			"after": "20ea2d"
+		},
+		{
+			"table": "monsterName",
+			"part": "range",
+			"addr": 14680144,
+			"site": 77873,
+			"before": "70d0f460bf",
+			"after": "20ea2d"
+		},
+		{
+			"table": "jobName",
+			"part": "range",
+			"addr": 13719040,
+			"site": 78123,
+			"before": "709cf5febf",
+			"after": "c9fff0"
+		},
+		{
+			"table": "abilityNameInnateLong",
+			"part": "range",
+			"addr": 15167584,
+			"site": 78412,
+			"before": "a6826472bf",
+			"after": "c9fff0"
+		},
+		{
+			"table": "battleCommandName",
+			"part": "range",
+			"addr": 14684496,
+			"site": 78440,
+			"before": "85706472bf",
+			"after": "c9fff0"
+		},
+		{
+			"table": "battleBackgroundPalette",
+			"part": "range",
+			"addr": 13941553,
+			"site": 78663,
+			"before": "10008588bf",
+			"after": "99297e"
+		},
+		{
+			"table": "battleBackgroundLayout",
+			"part": "pointerTable",
+			"addr": 13944941,
+			"site": 78817,
+			"before": "bad40aaabf",
+			"after": "8570bf"
+		},
+		{
+			"table": "battleBackgroundTileFlip",
+			"part": "pointerTable",
+			"addr": 13944630,
+			"site": 78994,
+			"before": "800e0aaabf",
+			"after": "857ebf"
+		},
+		{
+			"table": "battleBackgroundTileFlip",
+			"part": "pointerTable",
+			"addr": 13944630,
+			"site": 79024,
+			"before": "800e0aaabf",
+			"after": "8582bf"
+		},
+		{
+			"table": "battleBackgroundPalette",
+			"part": "range",
+			"addr": 13941553,
+			"site": 79535,
+			"before": "d420dc36bf",
+			"after": "99297e"
+		},
+		{
+			"table": "battleBackgroundPalette",
+			"part": "range",
+			"addr": 13941553,
+			"site": 79562,
+			"before": "d420dc36bf",
+			"after": "99497e"
+		},
+		{
+			"table": "battleBackgroundProperties",
+			"part": "range",
+			"addr": 13941281,
+			"site": 79598,
+			"before": "60aea6bcbf",
+			"after": "857ea9"
+		},
+		{
+			"table": "battleBackgroundGraphicsPointer",
+			"part": "range",
+			"addr": 14172566,
+			"site": 79613,
+			"before": "bafea682bf",
+			"after": "8572bf"
+		},
+		{
+			"table": "battleBackgroundGraphicsOffset",
+			"part": "range",
+			"addr": 14172503,
+			"site": 79634,
+			"before": "742077fbbf",
+			"after": "8572bf"
+		},
+		{
+			"table": "attackName",
+			"part": "range",
+			"addr": 15142800,
+			"site": 82605,
+			"before": "a90c8574bf",
+			"after": "99f6db"
+		},
+		{
+			"table": "spellName",
+			"part": "range",
+			"addr": 13704320,
+			"site": 82635,
+			"before": "a9068574bf",
+			"after": "99f6db"
+		},
+		{
+			"table": "battleCommandName",
+			"part": "range",
+			"addr": 14684496,
+			"site": 82748,
+			"before": "a9078574bf",
+			"after": "99f6db"
+		},
+		{
+			"table": "spellName",
+			"part": "range",
+			"addr": 13704320,
+			"site": 88121,
+			"before": "a9068588bf",
+			"after": "20675f"
+		},
+		{
+			"table": "attackName",
+			"part": "range",
+			"addr": 15142800,
+			"site": 88174,
+			"before": "a9098588bf",
+			"after": "20675f"
+		},
+		{
+			"table": "itemNames",
+			"part": "range",
+			"addr": 13702016,
+			"site": 89745,
+			"before": "a9098588bf",
+			"after": "20675f"
+		},
+		{
+			"table": "battleMessage",
+			"part": "pointerTable",
+			"addr": 13711785,
+			"site": 101485,
+			"before": "7be22060bf",
+			"after": "8da0bc"
+		},
+		{
+			"table": "battleDialog",
+			"part": "pointerTable",
+			"addr": 13692928,
+			"site": 101595,
+			"before": "aa7be220bf",
+			"after": "8da0bc"
+		},
+		{
+			"table": "attackAnimationProperties",
+			"part": "range",
+			"addr": 14170348,
+			"site": 108627,
+			"before": "67fea682bf",
+			"after": "29e0d0"
+		},
+		{
+			"table": "attackAnimationProperties",
+			"part": "range",
+			"addr": 14170348,
+			"site": 108637,
+			"before": "d00b291fbf",
+			"after": "20beaa"
+		},
+		{
+			"table": "attackAnimationProperties",
+			"part": "range",
+			"addr": 14170348,
+			"site": 108650,
+			"before": "c920d00bbf",
+			"after": "291f20"
+		},
+		{
+			"table": "attackAnimationProperties",
+			"part": "range",
+			"addr": 14170348,
+			"site": 108665,
+			"before": "c940d00bbf",
+			"after": "291f20"
+		},
+		{
+			"table": "attackAnimationProperties",
+			"part": "range",
+			"addr": 14170348,
+			"site": 108680,
+			"before": "c960d00bbf",
+			"after": "291f20"
+		},
+		{
+			"table": "attackAnimationProperties",
+			"part": "range",
+			"addr": 14170348,
+			"site": 108695,
+			"before": "c980d023bf",
+			"after": "291f20"
+		},
+		{
+			"table": "attackPalette",
+			"part": "range",
+			"addr": 13738912,
+			"site": 109100,
+			"before": "a9108570bf",
+			"after": "99097e"
+		},
+		{
+			"table": "attackPalette",
+			"part": "range",
+			"addr": 13738912,
+			"site": 109133,
+			"before": "a9208570bf",
+			"after": "99097e"
+		},
+		{
+			"table": "attackProperties",
+			"part": "range",
+			"addr": 13699968,
+			"site": 131887,
+			"before": "e220643dbf",
+			"after": "99fc79"
+		},
+		{
+			"table": "attackProperties",
+			"part": "range",
+			"addr": 13699968,
+			"site": 131908,
+			"before": "c8c8c8c8bf",
+			"after": "99fc79"
+		},
+		{
+			"table": "itemPropertiesArmor",
+			"part": "range",
+			"addr": 13698560,
+			"site": 132117,
+			"before": "aa7be220bf",
+			"after": "2908f0"
+		},
+		{
+			"table": "itemPropertiesWeapon",
+			"part": "range",
+			"addr": 13697024,
+			"site": 132179,
+			"before": "0199342bbf",
+			"after": "99342a"
+		},
+		{
+			"table": "attackProperties",
+			"part": "range",
+			"addr": 13699968,
+			"site": 134741,
+			"before": "e2207ba8bf",
+			"after": "992026"
+		},
+		{
+			"table": "attackProperties",
+			"part": "range",
+			"addr": 13699968,
+			"site": 135010,
+			"before": "e2207ba8bf",
+			"after": "992a26"
+		},
+		{
+			"table": "attackProperties",
+			"part": "range",
+			"addr": 13699968,
+			"site": 138122,
+			"before": "aa7be220bf",
+			"after": "2903aa"
+		},
+		{
+			"table": "attackProperties",
+			"part": "range",
+			"addr": 13699968,
+			"site": 138154,
+			"before": "aa7be220bf",
+			"after": "2903aa"
+		},
+		{
+			"table": "attackProperties",
+			"part": "range",
+			"addr": 13699968,
+			"site": 138220,
+			"before": "aa7be220bf",
+			"after": "2903aa"
+		},
+		{
+			"table": "attackProperties",
+			"part": "range",
+			"addr": 13699968,
+			"site": 138998,
+			"before": "aa7be220bf",
+			"after": "8da026"
+		},
+		{
+			"table": "attackProperties",
+			"part": "range",
+			"addr": 13699968,
+			"site": 141209,
+			"before": "aa7be220bf",
+			"after": "2903aa"
+		},
+		{
+			"table": "attackProperties",
+			"part": "range",
+			"addr": 13699968,
+			"site": 144695,
+			"before": "aa7be220bf",
+			"after": "8da026"
+		},
+		{
+			"table": "monsterSpecialAttackProperties",
+			"part": "range",
+			"addr": 13670656,
+			"site": 147496,
+			"before": "aa7be220bf",
+			"after": "851cbf"
+		},
+		{
+			"table": "attackProperties",
+			"part": "range",
+			"addr": 13699968,
+			"site": 148240,
+			"before": "aa7be220bf",
+			"after": "48bf83"
+		},
+		{
+			"table": "itemPropertiesWeapon",
+			"part": "range",
+			"addr": 13697024,
+			"site": 148746,
+			"before": "aa7be220bf",
+			"after": "99b237"
+		},
+		{
+			"table": "battleProperties",
+			"part": "range",
+			"addr": 13643776,
+			"site": 150823,
+			"before": "7be220a8bf",
+			"after": "99ef3e"
+		},
+		{
+			"table": "monsterPosition",
+			"part": "range",
+			"addr": 13666560,
+			"site": 150994,
+			"before": "e2207ba8bf",
+			"after": "990040"
+		},
+		{
+			"table": "battleProperties",
+			"part": "range",
+			"addr": 13643776,
+			"site": 151184,
+			"before": "7be220a8bf",
+			"after": "99ef3e"
+		},
+		{
+			"table": "characterExpProgression",
+			"part": "range",
+			"addr": 13717504,
+			"site": 152837,
+			"before": "18650eaabf",
+			"after": "850e7b"
+		},
+		{
+			"table": "jobAbilitiesCount",
+			"part": "range",
+			"addr": 13718250,
+			"site": 152968,
+			"before": "850ea510df",
+			"after": "d0034c"
+		},
+		{
+			"table": "jobAbilitesLearned",
+			"part": "pointerTable",
+			"addr": 13718208,
+			"site": 152980,
+			"before": "56a50eaabf",
+			"after": "8512bf"
+		},
+		{
+			"table": "characterHPProgression",
+			"part": "range",
+			"addr": 13717801,
+			"site": 153326,
+			"before": "7c60a610bf",
+			"after": "850e85"
+		},
+		{
+			"table": "characterMPProgression",
+			"part": "range",
+			"addr": 13717999,
+			"site": 153439,
+			"before": "0920a610bf",
+			"after": "850e85"
+		},
+		{
+			"table": "attackProperties",
+			"part": "range",
+			"addr": 13699968,
+			"site": 154874,
+			"before": "e2207ba8bf",
+			"after": "992a26"
+		},
+		{
+			"table": "attackProperties",
+			"part": "range",
+			"addr": 13699968,
+			"site": 155967,
+			"before": "e2207ba8bf",
+			"after": "992a26"
+		},
+		{
+			"table": "monsterItems",
+			"part": "range",
+			"addr": 13651968,
+			"site": 160114,
+			"before": "aa7be220bf",
+			"after": "1f0150"
+		},
+		{
+			"table": "attackProperties",
+			"part": "range",
+			"addr": 13699968,
+			"site": 161942,
+			"before": "aa7be220bf",
+			"after": "99e837"
+		},
+		{
+			"table": "monsterSpecialAttackProperties",
+			"part": "range",
+			"addr": 13670656,
+			"site": 162497,
+			"before": "aa7be220bf",
+			"after": "851cbf"
+		},
+		{
+			"table": "monsterItems",
+			"part": "range",
+			"addr": 13651968,
+			"site": 168500,
+			"before": "0a9001e8bf",
+			"after": "f06885"
+		},
+		{
+			"table": "itemPropertiesWeapon",
+			"part": "range",
+			"addr": 13697024,
+			"site": 170665,
+			"before": "6418a410bf",
+			"after": "994940"
+		},
+		{
+			"table": "jobEquipment",
+			"part": "range",
+			"addr": 13719304,
+			"site": 176665,
+			"before": "a5850aa8bf",
+			"after": "2d1d2d"
+		},
+		{
+			"table": "attackProperties",
+			"part": "range",
+			"addr": 13699968,
+			"site": 181846,
+			"before": "7f999d2abf",
+			"after": "29c04a"
+		},
+		{
+			"table": "characterExpProgression",
+			"part": "range",
+			"addr": 13717504,
+			"site": 182665,
+			"before": "008d4827bf",
+			"after": "38ed46"
+		},
+		{
+			"table": "jobEquipment",
+			"part": "range",
+			"addr": 13719304,
+			"site": 183619,
+			"before": "000a0aaabf",
+			"after": "85f9bf"
+		},
+		{
+			"table": "jobAbilitiesCount",
+			"part": "range",
+			"addr": 13718250,
+			"site": 183920,
+			"before": "f00d802dbf",
+			"after": "29ff00"
+		},
+		{
+			"table": "jobStats",
+			"part": "range",
+			"addr": 13719216,
+			"site": 183979,
+			"before": "4a05e220bf",
+			"after": "d18030"
+		},
+		{
+			"table": "jobAbilitesLearned",
+			"part": "pointerTable",
+			"addr": 13718208,
+			"site": 185639,
+			"before": "0a1865da7f",
+			"after": "aabf00"
+		},
+		{
+			"table": "itemPropertiesWeapon",
+			"part": "range",
+			"addr": 13697024,
+			"site": 185644,
+			"before": "c052d1aabf",
+			"after": "85de60"
+		},
+		{
+			"table": "jobAbilitiesCount",
+			"part": "range",
+			"addr": 13718250,
+			"site": 185764,
+			"before": "1500f02ebf",
+			"after": "29ff00"
+		},
+		{
+			"table": "itemPropertiesWeapon",
+			"part": "range",
+			"addr": 13697024,
+			"site": 186989,
+			"before": "6deb2caabf",
+			"after": "29ff00"
+		},
+		{
+			"table": "jobAbilitesLearned",
+			"part": "pointerTable",
+			"addr": 13718208,
+			"site": 189604,
+			"before": "0a1865da7f",
+			"after": "aabf00"
+		},
+		{
+			"table": "itemPropertiesWeapon",
+			"part": "range",
+			"addr": 13697024,
+			"site": 189609,
+			"before": "c052d1aabf",
+			"after": "85de28"
+		},
+		{
+			"table": "jobAbilitesInnate",
+			"part": "range",
+			"addr": 13719480,
+			"site": 190764,
+			"before": "80060aaabf",
+			"after": "fa7a60"
+		},
+		{
+			"table": "jobEquipment",
+			"part": "range",
+			"addr": 13719304,
+			"site": 190858,
+			"before": "000a0aaabf",
+			"after": "85e0bf"
+		},
+		{
+			"table": "characterHPProgression",
+			"part": "range",
+			"addr": 13717801,
+			"site": 190949,
+			"before": "003a0aaabf",
+			"after": "85e064"
+		},
+		{
+			"table": "characterMPProgression",
+			"part": "range",
+			"addr": 13717999,
+			"site": 190983,
+			"before": "27990805bf",
+			"after": "85e064"
+		},
+		{
+			"table": "jobBattleCommands",
+			"part": "range",
+			"addr": 13719392,
+			"site": 191390,
+			"before": "e9992005bf",
+			"after": "991605"
+		},
+		{
+			"table": "jobEquipment",
+			"part": "range",
+			"addr": 13719304,
+			"site": 191404,
+			"before": "d1991805bf",
+			"after": "994005"
+		},
+		{
+			"table": "shopProperties",
+			"part": "range",
+			"addr": 13708608,
+			"site": 192938,
+			"before": "aa68e220bf",
+			"after": "8d0128"
+		},
+		{
+			"table": "itemPrice",
+			"part": "range",
+			"addr": 13707776,
+			"site": 193209,
+			"before": "8000d006bf",
+			"after": "8004bf"
+		},
+		{
+			"table": "mapAnimationGraphics2",
+			"part": "range",
+			"addr": 14614528,
+			"site": 208503,
+			"before": "41e300efef",
+			"after": "e6809e"
+		},
+		{
+			"table": "triggerScript",
+			"part": "pointerTable",
+			"addr": 14213248,
+			"site": 232966,
+			"before": "f1a62fc7af",
+			"after": "c088dc"
+		}
+	]
+}

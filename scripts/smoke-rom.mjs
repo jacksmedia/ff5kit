@@ -69,7 +69,9 @@ for (const path of process.argv.slice(2)) {
 	check('trigger scripts', rom.triggerScript.arrayLength, 704);
 	check('event switch 12 label', rom.stringTable.eventSwitch.string[12]?.fString(), 'Obtained Cornago Jar');
 	check('event script 1407 label', rom.stringTable.eventScript.string[1407]?.fString(), 'Restore Party HP/MP/Status');
-	check('monster 0 name', rom.monsterName.item(0).text, 'Goblin');
+	const movedTables = new Set((info.relocation?.relocations ?? []).filter((m) => !m.applied).map((m) => m.table));
+	if (movedTables.has('monsterName')) console.log('  skip monster 0 name: the hack moved monster names');
+	else check('monster 0 name', rom.monsterName.item(0).text, 'Goblin');
 	check('map 1 title', rom.mapProperties.item(1).title.fString?.() !== undefined, true);
 
 	// Decode every event script. This exercises the FF5Script delegate, which rebuilds
@@ -121,6 +123,16 @@ for (const path of process.argv.slice(2)) {
 	const checked = [...facts.switchCheckers.keys()].length;
 	const exits = facts.maps.reduce((n, m) => n + m.entrances.length, 0);
 	console.log(`  crawl: ${ms} ms, ${setters} switches set by events, ${checked} checked by scripts, ${exits} map exits`);
+	const tails = facts.events.filter((e) => e.tailBytes > 0).map((e) => `${e.id}:${e.tailBytes}`);
+	const missing = facts.events.filter((e) => e.missingSegments).map((e) => e.id);
+	console.log(`  events with unreachable tail bytes: ${tails.join(' ') || 'none'}; missing a branch segment: ${missing.join(' ') || 'none'}`);
+	if (info.exactMatch) check('only the known RPGe tails (185, 429; 1090 is a lose-able battle)', JSON.stringify([tails, missing]), '[["185:15","429:2"],[]]');
+	const rel = info.relocation;
+	if (rel) {
+		const fmt = (n) => '$' + n.toString(16).toUpperCase();
+		for (const m of rel.relocations) console.log(`  moved ${m.table}.${m.part} ${fmt(m.from)} -> ${fmt(m.to)}: ${m.applied ? 'followed' : `not followed (${m.reason})`}`);
+		if (rel.hooks.length) console.log(`  hooked table reads: ${rel.hooks.map((h) => `${h.table}.${h.part}`).join(' ')}`);
+	}
 	check('crawl found map exits', exits > 1000, true);
 
 	// Every "is ON" check in a trigger/NPC script should wait on a switch some event turns ON.
@@ -136,7 +148,7 @@ for (const path of process.argv.slice(2)) {
 	if (info.exactMatch) check('every "is ON" check has a setter', orphanOn, 0);
 
 	const t1 = performance.now();
-	const names = nameAll(rom, facts, { human, mapNames });
+	const names = nameAll(rom, facts, { human, mapNames, unreliable: movedTables });
 	const named = (list) => list.filter(Boolean).length;
 	console.log(
 		`  names: ${Math.round(performance.now() - t1)} ms; events ${named(names.events)}, triggers ${named(names.triggers)},` +

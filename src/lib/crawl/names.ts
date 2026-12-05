@@ -31,6 +31,8 @@ export interface NameData {
 	human: HumanNames;
 	/** Short map names by map id (map-names.json). Falls back to the ROM definition's table. */
 	mapNames?: Record<string, string>;
+	/** Tables a hack moved without them being followed (RomInfo.relocation); their text isn't used. */
+	unreliable?: Set<string>;
 }
 
 export interface Name {
@@ -101,7 +103,8 @@ function dedupe(names: (Name | null)[]) {
 
 export function nameAll(rom: any, facts: Facts, data: NameData): Names {
 	const { human } = data;
-	const dialog = makeDialogReader(rom);
+	const readDialog = makeDialogReader(rom);
+	const dialog = (id: number) => (data.unreliable?.has('dialog') ? null : readDialog(id));
 	const mapName = (id: number) =>
 		data.mapNames?.[id] ?? stringAt(rom, 'mapProperties', id)?.replace(/^\*+/, '') ?? `Map ${id}`;
 
@@ -127,6 +130,7 @@ export function nameAll(rom: any, facts: Facts, data: NameData): Names {
 
 	// ---- battles ----
 	const monsterName = (id: number) => {
+		if (data.unreliable?.has('monsterName')) return `Monster ${id}`;
 		try {
 			return String(rom.monsterName.item(id).text ?? '').trim() || `Monster ${id}`;
 		} catch {

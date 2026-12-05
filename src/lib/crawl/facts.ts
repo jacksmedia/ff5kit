@@ -52,6 +52,15 @@ export interface EventFacts {
 	/** Coarse command groups present, for describing events with no dialog. */
 	features: EventFeature[];
 	commandCount: number;
+	/**
+	 * Bytes after the script's last reachable segment, not counting $FF padding. A script
+	 * is one 'end'-terminated segment plus one per Yes/No dialog, n per branchRandom n, and
+	 * 14 per branchCharacters (that rule fits 1920 of RPGe's 1922 events). Large values
+	 * usually mean leftover data, e.g. free space after the last event of a hack.
+	 */
+	tailBytes: number;
+	/** The script has fewer 'end' segments than its branches need. */
+	missingSegments: boolean;
 }
 
 export type EventFeature = 'item' | 'objects' | 'party' | 'sound' | 'fade' | 'battleSwitch' | 'tiles';
@@ -150,7 +159,9 @@ function readEvent(rom: any, i: number): EventFacts {
 		inns: [],
 		cutscenes: [],
 		features: [],
-		commandCount: script.command.length
+		commandCount: script.command.length,
+		tailBytes: 0,
+		missingSegments: false
 	};
 	const features = new Set<EventFeature>();
 	for (const c of script.command) {
@@ -196,7 +207,25 @@ function readEvent(rom: any, i: number): EventFacts {
 		}
 	}
 	f.features = [...features];
+	Object.assign(f, scriptExtent(script, f.size));
 	return f;
+}
+
+function scriptExtent(script: any, size: number): { tailBytes: number; missingSegments: boolean } {
+	if (size === 0) return { tailBytes: 0, missingSegments: false };
+	let need = 1;
+	let ends = 0;
+	for (const c of script.command) {
+		if (c.key === 'dialogYesNo') need++;
+		else if (c.key === 'branchRandom') need += c.data[1];
+		else if (c.key === 'branchCharacters') need += 14;
+		else if (c.key === 'end' && ++ends === need) {
+			let reach: number = c.range.end;
+			while (reach < size && script.data[reach] === 0xff) reach++;
+			return { tailBytes: size - reach, missingSegments: false };
+		}
+	}
+	return { tailBytes: 0, missingSegments: true };
 }
 
 /** Trigger and NPC scripts share the 'trigger' encoding: conditions, then $FF + event. */

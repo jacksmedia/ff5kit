@@ -49,7 +49,8 @@ function createRomStore() {
 			await new Promise((r) => setTimeout(r, 30));
 			if (gen !== generation) return;
 			try {
-				const analysis = analyze(loaded.rom);
+				const notFollowed = (loaded.info.relocation?.relocations ?? []).filter((m) => !m.applied).map((m) => m.table);
+				const analysis = analyze(loaded.rom, new Set(notFollowed));
 				if (gen === generation) set({ status: 'ready', loaded, analysis });
 			} catch (e) {
 				if (gen === generation) {

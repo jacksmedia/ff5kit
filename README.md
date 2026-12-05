@@ -37,6 +37,8 @@ Crawler checks (run with node directly):
 ```bash
 node scripts/parity-crawl.mjs <RPGe rom> <ffv-decomp/generated-data>  # facts vs the Python crawler
 node scripts/names-diff.mjs <rom> [out.tsv] [ffv_event_switches json]  # new names vs shipped labels
+node scripts/test-relocate.mjs <RPGe rom>     # hack override layer on a synthetic moved table
+node scripts/build-anchors.mjs <RPGe rom>     # regenerate src/lib/rom/anchors.json
 ```
 
 ## Layout
@@ -49,12 +51,15 @@ scripts/
   names-diff.mjs        crawler names vs the labels shipped in ff5u-sfc.json
   extract-human-names.mjs  hand-written labels from the pre-crawler ff5u-sfc.json -> human-names.json
   extract-map-names.py  short map names from the Python scripts -> map-names.json
+  build-anchors.mjs     RPGe code sites that read each table by 24-bit address -> anchors.json
+  test-relocate.mjs     moves the event pointer table in a copy of RPGe and checks it's followed
 src/lib/
   ff6tools/ff6tools.js  GENERATED: the ff6tools ROM layer as a module. Don't edit.
   rom/address.ts        SNES address <-> file offset (HiROM and LoROM)
   rom/definitions.ts    built-in definitions and their CRC32s
   rom/load.ts           header strip, CRC match, decode
   rom/objects.ts        typed helpers over the ff6tools object graph
+  rom/relocate.ts       hacks: tables moved (followed when safe) and table reads hooked
   crawl/facts.ts        crawler part 1: facts and reverse links (who sets/checks/calls what)
   crawl/names.ts        crawler part 2: names with a tier and a reason for each
   crawl/text.ts         dialog text cleanup and snippets

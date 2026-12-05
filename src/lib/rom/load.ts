@@ -6,6 +6,7 @@
 import { ROM, ROMObject } from '../ff6tools/ff6tools.js';
 import { definitionForCrc, type DefinitionInfo } from './definitions.ts';
 import type { MapMode } from './address.ts';
+import { applyRelocations, detectRelocations, type RelocationReport } from './relocate.ts';
 
 export interface RomInfo {
 	fileName: string;
@@ -22,6 +23,11 @@ export interface RomInfo {
 	/** Internal title from the SNES header at $FFC0 (HiROM). */
 	headerTitle: string;
 	loadMs: number;
+	/**
+	 * Hacks only (fallback definition): tables the hack moved, which were followed when
+	 * decoding, and table reads the hack's code took over.
+	 */
+	relocation: RelocationReport | null;
 }
 
 export interface LoadedRom {
@@ -78,6 +84,13 @@ export async function loadRom(
 		length: string;
 	};
 
+	// A hack may have moved tables and patched the code to match. Follow it.
+	let relocation: RelocationReport | null = null;
+	if (!matched) {
+		relocation = detectRelocations(data);
+		relocation.relocations = applyRelocations(defJson, relocation.relocations, data.length);
+	}
+
 	const rom = ROMObject.create(null, defJson);
 	rom.disassemble(data);
 
@@ -94,7 +107,8 @@ export async function loadRom(
 			mode: defJson.mode,
 			expectedSize: Number(defJson.length),
 			headerTitle: readHeaderTitle(data, defJson.mode),
-			loadMs: Math.round(performance.now() - t0)
+			loadMs: Math.round(performance.now() - t0),
+			relocation
 		}
 	};
 }

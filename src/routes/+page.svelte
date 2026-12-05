@@ -118,6 +118,40 @@
 					can be stale where the hack reused a slot.
 				</p>
 			{/if}
+			{#if info.relocation && (info.relocation.relocations.length || info.relocation.hooks.length)}
+				{@const rel = info.relocation}
+				<div class="mt-4 text-sm">
+					<h3 class="font-semibold">What this hack changed in the table layout</h3>
+					{#if rel.relocations.length}
+						<p class="mt-1 text-stone-500">
+							Tables the hack moved, found by reading the same instructions RPGe uses to reach them.
+						</p>
+						<ul class="mt-2 space-y-1">
+							{#each rel.relocations as m (m.table + m.part)}
+								<li>
+									<span class="font-mono">{m.table}{m.part === 'pointerTable' ? ' pointers' : ''}</span>
+									<span class="font-mono text-stone-500">{formatSnes(m.from)} → {formatSnes(m.to)}</span>
+									{#if m.applied}
+										<span class="ml-1 whitespace-nowrap rounded bg-emerald-100 dark:bg-emerald-900/40 px-1.5 text-xs text-emerald-700 dark:text-emerald-300">followed</span>
+									{:else}
+										<span class="ml-1 whitespace-nowrap rounded bg-amber-100 dark:bg-amber-900/40 px-1.5 text-xs text-amber-800 dark:text-amber-300">not followed</span>
+										<span class="text-stone-500">{m.reason}</span>
+									{/if}
+								</li>
+							{/each}
+						</ul>
+					{/if}
+					{#if rel.hooks.length}
+						<p class="mt-3 text-stone-500">
+							The hack rewrote the code that reads these tables, often to jump into its own routine.
+							Data it reaches some other way won't show up here.
+						</p>
+						<p class="mt-1 font-mono text-xs leading-relaxed">
+							{rel.hooks.map((h) => h.table + (h.part === 'pointerTable' ? ' pointers' : '')).join(' · ')}
+						</p>
+					{/if}
+				</div>
+			{/if}
 		</section>
 
 		<section class="mt-6 rounded-2xl bg-white dark:bg-stone-900 p-6 shadow">
@@ -188,7 +222,7 @@
 						<li class="flex items-baseline gap-3">
 							<span class="w-10 shrink-0 text-right text-stone-400">{i}</span>
 							<Addr file={itemFileOffset(rom.eventScript, i)} mode={info.mode} />
-							<span class="min-w-0 truncate" title={n ? n.why : undefined}>{n ? n.text : label(rom, 'eventScript', i)}</span>
+							<span class="min-w-0 flex-1 break-words sm:flex-none sm:truncate" title={n ? n.why : undefined}>{n ? n.text : label(rom, 'eventScript', i)}</span>
 							{#if n}
 								<span
 									class="shrink-0 rounded px-1.5 text-xs {n.tier === 'human'
