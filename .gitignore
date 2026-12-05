@@ -30,3 +30,9 @@ yarn-error.log*
 
 # Vercel
 .vercel
+
+# ROMs and save files never go in the repo
+*.sfc
+*.smc
+*.srm
+*.bak

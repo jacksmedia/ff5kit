@@ -1,38 +1,32 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-
-	type Page = 'dashboard' | 'settings';
-
-	const navItems: { page: Page; href: string; label: string }[] = [
-		{ page: 'dashboard', href: '/dashboard', label: 'Dashboard' },
-		{ page: 'settings', href: '/settings', label: 'Settings' }
-	];
-
-	let currentPage = $derived.by(() => {
-		if ($page.url.pathname === '/settings') return 'settings';
-		return 'dashboard';
-	});
+	import { romStore } from '$lib/stores/rom';
+	import { theme } from '$lib/stores/theme';
 </script>
 
-<header class="sticky top-0 z-40 bg-white/80 dark:bg-stone-900/80 backdrop-blur-md border-b border-stone-100 dark:border-stone-800">
-	<div class="max-w-2xl mx-auto px-4">
-		<div class="flex items-center justify-between h-14">
-			<a href="/dashboard" class="text-lg font-bold text-emerald-600 dark:text-emerald-400">
-				[Boiler]
-			</a>
-
-			<nav class="flex items-center gap-1">
-				{#each navItems as item}
-					<a
-						href={item.href}
-						class="px-3 py-1.5 rounded-lg text-sm font-medium transition-colors {currentPage === item.page
-							? 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400'
-							: 'text-stone-500 dark:text-stone-400 hover:text-stone-700 dark:hover:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-800'}"
-					>
-						{item.label}
-					</a>
-				{/each}
-			</nav>
-		</div>
+<header
+	class="sticky top-0 z-30 border-b border-stone-200 dark:border-stone-800 bg-white/90 dark:bg-stone-950/90 backdrop-blur"
+>
+	<div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
+		<a href="/" class="text-lg font-bold text-emerald-600 dark:text-emerald-400">ff5kit</a>
+		{#if $romStore.status === 'ready'}
+			<span class="truncate text-sm text-stone-500" title={$romStore.loaded.info.fileName}>
+				{$romStore.loaded.info.fileName}
+			</span>
+			<button
+				type="button"
+				class="text-sm text-stone-500 hover:text-emerald-600"
+				onclick={() => romStore.close()}
+			>
+				Close ROM
+			</button>
+		{/if}
+		<button
+			type="button"
+			class="ml-auto rounded-lg px-2 py-1 text-sm text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-800"
+			onclick={() => theme.toggle()}
+			aria-label="Toggle dark mode"
+		>
+			{$theme === 'dark' ? 'Light' : 'Dark'}
+		</button>
 	</div>
 </header>

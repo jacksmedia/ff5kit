@@ -3,7 +3,7 @@ import { browser } from '$app/environment';
 
 export type Theme = 'light' | 'dark';
 
-const STORAGE_KEY = 'boiler_theme';
+const STORAGE_KEY = 'ff5kit_theme';
 
 function getInitialTheme(): Theme {
 	if (!browser) return 'light';

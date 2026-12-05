@@ -1,64 +1,167 @@
 <script lang="ts">
-	import LoginForm from '$lib/components/LoginForm.svelte';
+	import RomPicker from '$lib/components/RomPicker.svelte';
+	import Addr from '$lib/components/Addr.svelte';
+	import Button from '$lib/components/ui/Button.svelte';
+	import { romStore } from '$lib/stores/rom';
+	import { formatFile, formatSnes, parseAddress } from '$lib/rom/address.ts';
+	import { itemFileOffset, label, summarize } from '$lib/rom/objects.ts';
+
+	// Arrays shown in the summary for now. Search (Sprint 2) replaces this as the way in.
+	const SUMMARY_TABLES = [
+		'eventScript',
+		'triggerScript',
+		'npcScript',
+		'dialog',
+		'mapProperties',
+		'eventTriggers',
+		'entranceTriggers',
+		'npcProperties',
+		'battleProperties',
+		'monsterProperties',
+		'monsterName'
+	];
+
+	const hex8 = (n: number) => n.toString(16).toUpperCase().padStart(8, '0');
+
+	let lookup = $state('');
+	const lookupResult = $derived.by(() => {
+		if ($romStore.status !== 'ready' || !lookup.trim()) return null;
+		return parseAddress(lookup, $romStore.loaded.info.mode) ?? 'invalid';
+	});
 </script>
 
-<svelte:head>
-	<title>[Boiler] — Your App Tagline</title>
-	<meta name="description" content="A brief description of what your app does." />
-</svelte:head>
-
-<div class="min-h-screen bg-gradient-to-br from-stone-50 via-white to-stone-50 dark:from-stone-950 dark:via-stone-900 dark:to-stone-950">
-	<!-- Hero Section -->
-	<div class="container mx-auto px-4 pt-12 min-[400px]:pt-20 pb-8 min-[400px]:pb-12">
-		<div class="max-w-4xl mx-auto">
-			<div class="text-center mb-12 min-[400px]:mb-16">
-				<h1 class="text-4xl min-[400px]:text-6xl font-bold text-emerald-600 dark:text-emerald-400 mb-4 min-[400px]:mb-6">
-					[Boiler]
-				</h1>
-				<p class="text-base min-[400px]:text-xl text-stone-600 dark:text-stone-400">
-					Your tagline goes here. Make it memorable.
-				</p>
-			</div>
-
-			<!-- Feature Cards -->
-			<div class="grid md:grid-cols-3 gap-4 min-[400px]:gap-8 mb-12 min-[400px]:mb-16">
-				<div class="bg-white dark:bg-stone-900 rounded-xl p-4 min-[400px]:p-6 shadow">
-					<h3 class="text-lg min-[400px]:text-xl font-semibold mb-1 min-[400px]:mb-2 dark:text-stone-50">
-						Feature One
-					</h3>
-					<p class="text-sm min-[400px]:text-base text-stone-600 dark:text-stone-400">
-						Describe your first key feature here. Keep it concise and benefit-focused.
-					</p>
-				</div>
-
-				<div class="bg-white dark:bg-stone-900 rounded-xl p-4 min-[400px]:p-6 shadow">
-					<h3 class="text-lg min-[400px]:text-xl font-semibold mb-1 min-[400px]:mb-2 dark:text-stone-50">
-						Feature Two
-					</h3>
-					<p class="text-sm min-[400px]:text-base text-stone-600 dark:text-stone-400">
-						Describe your second key feature here. Focus on user value.
-					</p>
-				</div>
-
-				<div class="bg-white dark:bg-stone-900 rounded-xl p-4 min-[400px]:p-6 shadow">
-					<h3 class="text-lg min-[400px]:text-xl font-semibold mb-1 min-[400px]:mb-2 dark:text-stone-50">
-						Feature Three
-					</h3>
-					<p class="text-sm min-[400px]:text-base text-stone-600 dark:text-stone-400">
-						Describe your third key feature here. What makes you different?
-					</p>
-				</div>
-			</div>
-
-			<!-- Auth Card -->
-			<div class="max-w-md mx-auto">
-				<LoginForm />
+<main class="mx-auto max-w-6xl px-4 py-10">
+	{#if $romStore.status === 'empty' || $romStore.status === 'loading'}
+		<div class="mx-auto max-w-xl">
+			<h1 class="text-3xl font-bold text-emerald-600 dark:text-emerald-400">ff5kit</h1>
+			<p class="mt-2 text-stone-600 dark:text-stone-400">
+				A Final Fantasy V explorer: events, switches, maps and the links between them, decoded
+				straight from your ROM.
+			</p>
+			<div class="mt-8">
+				{#if $romStore.status === 'loading'}
+					<div class="rounded-2xl p-8 text-center animate-shimmer" aria-live="polite">
+						Decoding {$romStore.fileName}…
+					</div>
+				{:else}
+					<RomPicker />
+				{/if}
 			</div>
 		</div>
-	</div>
+	{:else if $romStore.status === 'unknown'}
+		{@const s = $romStore}
+		<div class="mx-auto max-w-xl rounded-2xl bg-white dark:bg-stone-900 p-6 shadow">
+			<h2 class="text-xl font-semibold">Unrecognized ROM</h2>
+			<p class="mt-2 text-sm text-stone-600 dark:text-stone-400">
+				{s.fileName} (CRC32 <span class="font-mono">{hex8(s.crc)}</span>) doesn't match a known
+				release. That's expected for a hack. It can be opened with the RPGe definition, which is right
+				for any table the hack didn't move.
+			</p>
+			<div class="mt-4 flex gap-3">
+				<Button onclick={() => romStore.openWith(s.fileName, s.bytes)}>Open with RPGe definition</Button>
+				<Button variant="ghost" onclick={() => romStore.close()}>Cancel</Button>
+			</div>
+		</div>
+	{:else if $romStore.status === 'error'}
+		<div class="mx-auto max-w-xl rounded-2xl bg-white dark:bg-stone-900 p-6 shadow" role="alert">
+			<h2 class="text-xl font-semibold text-red-600">Couldn't open {$romStore.fileName}</h2>
+			<p class="mt-2 font-mono text-sm">{$romStore.message}</p>
+			<div class="mt-4"><Button variant="secondary" onclick={() => romStore.close()}>Try another file</Button></div>
+		</div>
+	{:else if $romStore.status === 'ready'}
+		{@const { rom, info } = $romStore.loaded}
+		<section class="rounded-2xl bg-white dark:bg-stone-900 p-6 shadow">
+			<h2 class="text-xl font-semibold">{info.headerTitle || info.fileName}</h2>
+			<dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm">
+				<dt class="text-stone-500">File</dt>
+				<dd>{info.fileName}{info.hadHeader ? ' (512-byte copier header removed)' : ''}</dd>
+				<dt class="text-stone-500">CRC32</dt>
+				<dd class="font-mono">{hex8(info.crc32)}</dd>
+				<dt class="text-stone-500">Size</dt>
+				<dd>
+					<span class="font-mono">{formatFile(info.fileSize - (info.hadHeader ? 0x200 : 0))}</span>
+					bytes{info.fileSize - (info.hadHeader ? 0x200 : 0) !== info.expectedSize
+						? `; the definition expects ${formatFile(info.expectedSize)}, so this ROM was expanded`
+						: ''}
+				</dd>
+				<dt class="text-stone-500">Definition</dt>
+				<dd>
+					{info.definition.name}
+					{#if info.exactMatch}
+						<span class="ml-1 rounded bg-emerald-100 dark:bg-emerald-900/40 px-1.5 text-xs text-emerald-700 dark:text-emerald-300">exact match</span>
+					{:else}
+						<span class="ml-1 rounded bg-amber-100 dark:bg-amber-900/40 px-1.5 text-xs text-amber-800 dark:text-amber-300">fallback</span>
+					{/if}
+				</dd>
+				<dt class="text-stone-500">Map mode</dt>
+				<dd>{info.mode}</dd>
+				<dt class="text-stone-500">Decoded in</dt>
+				<dd>{info.loadMs} ms</dd>
+			</dl>
+			{#if !info.exactMatch}
+				<p class="mt-4 rounded-lg bg-amber-50 dark:bg-amber-900/20 p-3 text-sm text-amber-900 dark:text-amber-200">
+					This is a hack, read with the RPGe layout. Data reached through pointer tables (events,
+					triggers, dialog) follows the hack's own pointers. Labels are still RPGe's, so an event the
+					hack rewrote keeps its old name until the in-browser crawler (Sprint 1) renames it.
+				</p>
+			{/if}
+		</section>
 
-	<!-- Footer -->
-	<footer class="text-center py-8 text-stone-500 dark:text-stone-500 text-sm">
-		<p>Start using [Boiler] today</p>
-	</footer>
-</div>
+		<section class="mt-6 rounded-2xl bg-white dark:bg-stone-900 p-6 shadow">
+			<h3 class="font-semibold">Address lookup</h3>
+			<p class="mt-1 text-sm text-stone-500">
+				Paste a CPU address (<span class="font-mono">$C8:49DC</span>) or a file offset
+				(<span class="font-mono">0x0849DC</span>).
+			</p>
+			<input
+				bind:value={lookup}
+				placeholder="$C8:49DC"
+				aria-label="Address to convert"
+				class="mt-3 w-64 rounded-lg border border-stone-300 dark:border-stone-700 bg-transparent px-3 py-2 font-mono text-sm focus:outline-2 focus:outline-emerald-500"
+			/>
+			{#if lookupResult === 'invalid'}
+				<p class="mt-2 text-sm text-red-600">Not a ROM address in {info.mode} mode.</p>
+			{:else if lookupResult}
+				<p class="mt-2 text-sm">
+					<span class="font-mono">{formatSnes(lookupResult.snes)}</span> = file offset
+					<span class="font-mono">{formatFile(lookupResult.fileOffset)}</span>, byte value
+					<span class="font-mono">
+						${$romStore.loaded.data[lookupResult.fileOffset]?.toString(16).toUpperCase().padStart(2, '0') ?? '--'}
+					</span>
+				</p>
+			{/if}
+		</section>
+
+		<section class="mt-6 rounded-2xl bg-white dark:bg-stone-900 p-6 shadow">
+			<h3 class="font-semibold">Tables</h3>
+			<p class="mt-1 text-sm text-stone-500">Hover an address for its file offset and mirrors.</p>
+			<table class="mt-3 w-full text-sm">
+				<thead class="text-left text-stone-500">
+					<tr><th class="py-1 font-normal">Table</th><th class="font-normal">Entries</th><th class="font-normal">Starts at</th></tr>
+				</thead>
+				<tbody>
+					{#each summarize(rom, SUMMARY_TABLES) as t (t.key)}
+						<tr class="border-t border-stone-100 dark:border-stone-800">
+							<td class="py-1.5">{t.name}</td>
+							<td>{t.count}</td>
+							<td><Addr file={t.fileOffset} mode={info.mode} /></td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</section>
+
+		<section class="mt-6 rounded-2xl bg-white dark:bg-stone-900 p-6 shadow">
+			<h3 class="font-semibold">First event scripts</h3>
+			<ul class="mt-3 space-y-1 text-sm">
+				{#each Array.from({ length: 20 }, (_, i) => i) as i (i)}
+					<li class="flex gap-3">
+						<span class="w-10 text-right text-stone-400">{i}</span>
+						<Addr file={itemFileOffset(rom.eventScript, i)} mode={info.mode} />
+						<span class="truncate">{label(rom, 'eventScript', i)}</span>
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
+</main>

@@ -1,160 +1,74 @@
-# [Boiler] — SvelteKit Edition
+# ff5kit
 
-A production-ready SvelteKit 2 boilerplate with Supabase auth, Stripe billing, and an Emerald/Stone design system.
+A Final Fantasy V explorer that runs in the browser. Open a ROM (RPGe, or a hack built on
+it) and browse its events, switches, maps and the links between them.
 
-## Why SvelteKit?
+The ROM is read with the File API and stays in the browser tab. The app is static files
+with no server code, so there is nowhere for a ROM to be uploaded to.
 
-- **Simpler mental model** — No useState/useEffect ceremony; reactive by default
-- **Smaller bundles** — Compiles away the framework
-- **Deploy anywhere** — Cloudflare, Netlify, Deno, Vercel, plain Node
-- **Less ecosystem churn** — Stable APIs, opt-in updates
+## Status
 
-## Features
+Sprint 0 (base and ROM loading) is done:
 
-- **Authentication**: Supabase Auth with email/password and magic links
-- **Billing**: Stripe subscriptions with checkout, portal, and webhooks
-- **Design System**: Tailwind 4 with CSS variables, dark mode, and animations
-- **Demo Mode**: `?demo=true` query param for promotional screenshots
-- **Paywall**: `<ProGate>` component with 7-day grace period
-- **Rate Limiting**: In-memory rate limiter for API routes
+- Opens a ROM, strips a copier header if present, matches it by CRC32, and decodes it with
+  the ff6tools ROM layer.
+- Hacked ROMs that match no CRC can be opened with the RPGe definition as a fallback.
+- Address tooltips show the SNES address, file offset and mirror banks for any location.
+- Address lookup converts between `$C8:49DC` and `0x0849DC`.
 
-## Quick Start
-
-```bash
-cd boiler-sk
-npm install
-
-# Set up environment
-cp .env.example .env
-# Edit .env with your Supabase and Stripe keys
-
-# Run dev server
-npm run dev
-```
-
-## Environment Variables
-
-Create `.env` with:
-
-```env
-# Supabase
-PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-
-# Stripe
-STRIPE_SECRET_KEY=sk_test_...
-STRIPE_WEBHOOK_SECRET=whsec_...
-STRIPE_PRICE_MONTHLY=price_...
-STRIPE_PRICE_ANNUAL=price_...
-
-# App
-PUBLIC_SITE_URL=http://localhost:5173
-```
-
-## Supabase Setup
-
-Create a `subscriptions` table:
-
-```sql
-create table subscriptions (
-  user_id uuid primary key references auth.users(id) on delete cascade,
-  stripe_customer_id text,
-  stripe_subscription_id text,
-  status text default 'free',
-  plan text,
-  current_period_end timestamptz,
-  updated_at timestamptz default now()
-);
-
-alter table subscriptions enable row level security;
-
-create policy "Users can read own subscription"
-  on subscriptions for select
-  using (auth.uid() = user_id);
-```
-
-## Project Structure
-
-```
-src/
-├── routes/
-│   ├── +layout.svelte          # Root layout
-│   ├── +page.svelte             # Landing page
-│   ├── (main)/                  # Auth-protected routes
-│   │   ├── +layout.svelte       # NavHeader wrapper
-│   │   ├── dashboard/           # Main dashboard
-│   │   └── settings/            # Settings + billing
-│   ├── api/stripe/              # Stripe API routes
-│   ├── auth/callback/           # OAuth callback
-│   ├── upgrade/                 # Pricing page
-│   └── privacy/                 # Privacy policy
-├── lib/
-│   ├── components/              # Svelte components
-│   │   ├── ui/                  # Button, Modal
-│   │   ├── NavHeader.svelte
-│   │   ├── ProGate.svelte
-│   │   └── Toast.svelte
-│   ├── stores/                  # Svelte stores
-│   │   ├── subscription.ts
-│   │   ├── theme.ts
-│   │   └── toast.ts
-│   ├── server/                  # Server-only code
-│   │   ├── stripe.ts
-│   │   └── rate-limit.ts
-│   └── supabase.ts              # Supabase clients
-├── hooks.server.ts              # Server hooks (auth)
-├── app.css                      # Global styles
-├── app.html                     # HTML shell
-└── app.d.ts                     # TypeScript declarations
-```
-
-## Key Differences from React/Next.js
-
-| React/Next.js | SvelteKit |
-|---------------|-----------|
-| `useState`, `useEffect` | `$state`, `$effect`, or just `let` |
-| `useContext` | Svelte stores |
-| `page.tsx` | `+page.svelte` |
-| `layout.tsx` | `+layout.svelte` |
-| API routes in `app/api/` | `+server.ts` files |
-| `useRouter` | `goto()` from `$app/navigation` |
-| Server Components | `+page.server.ts` load functions |
-
-## Customization
-
-### Branding
-
-1. Find-replace `[Boiler]` with your app name
-2. Update `theme-color` in `app.html`
-3. Add favicon to `static/`
-
-### Colors
-
-Edit CSS variables in `app.css` to change the Emerald/Stone palette.
-
-## Deployment
-
-SvelteKit adapters make deployment flexible:
-
-```bash
-# Auto-detect (Vercel, Netlify, Cloudflare)
-npm run build
-
-# Or install a specific adapter:
-npm install @sveltejs/adapter-cloudflare
-# Then update svelte.config.js
-```
+Next: in-browser crawler (Sprint 1), search (2), readable scripts (3), and the
+switch and map-connection views (4).
 
 ## Commands
 
 ```bash
-npm run dev      # Start dev server (port 5173)
-npm run build    # Production build
-npm run preview  # Preview production build
-npm run check    # TypeScript check
+npm install
+npm run dev                 # dev server on :5173
+npm run build               # static site in build/
+npm run check               # svelte-check
+npm run smoke -- <rom>...   # load ROMs through the app's code and check known facts
+npm run vendor [-- <tools>] # re-copy the ff6tools ROM layer and definition
 ```
 
-## License
+On Windows with Git Bash, give `npm run smoke` a `C:/...` path.
 
-MIT — use freely for your projects.
+## Layout
+
+```
+scripts/
+  vendor-ff6tools.mjs   copies ff6tools rom/*.js + ff5-script.js into one ES module
+  smoke-rom.mjs         ROM load checks (address math, counts, labels, full event decode)
+src/lib/
+  ff6tools/ff6tools.js  GENERATED: the ff6tools ROM layer as a module. Don't edit.
+  rom/address.ts        SNES address <-> file offset (HiROM and LoROM)
+  rom/definitions.ts    built-in definitions and their CRC32s
+  rom/load.ts           header strip, CRC match, decode
+  rom/objects.ts        typed helpers over the ff6tools object graph
+  stores/rom.ts         the loaded ROM as a Svelte store
+  components/Addr.svelte       address with hover tooltip
+  components/RomPicker.svelte  drag-and-drop ROM picker
+static/defs/ff5u-sfc.json  RPGe definition with the 3,803 generated labels
+```
+
+## How the ff6tools code is reused
+
+The upstream files are plain browser scripts that share globals. `vendor-ff6tools.mjs`
+puts them together into one module and applies two small patches, each of which must match
+exactly once or the script stops:
+
+1. `gfx.js` declares `var Uint8Array;` at the top level. In a module that would hide the
+   real `Uint8Array`, so it is removed.
+2. `ROM.getScriptDelegate` found delegate classes with `eval(name)`, which breaks when the
+   bundler renames identifiers. It now uses a lookup table.
+
+`ff5-script.js` (the `FF5Script` delegate) is required. FF5 encodes switch numbers
+256-511 partly in the opcode, and the delegate rebuilds the full number while decoding.
+
+## Credits and license
+
+The ROM layer and the FF5 definition come from
+[ff6tools](https://github.com/everything8215/ff6tools) by everything8215, through the
+[jacksmedia/tools](https://github.com/jacksmedia/tools) fork. ff6tools is GPLv3, so ff5kit
+is GPLv3 too (see `LICENSE`). The app shell started from the boiler-sk SvelteKit template.
+
+You need your own ROM. None is included.
