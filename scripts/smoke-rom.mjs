@@ -9,6 +9,7 @@ import { basename } from 'node:path';
 import { loadRom } from '../src/lib/rom/load.ts';
 import { DEFINITIONS } from '../src/lib/rom/definitions.ts';
 import { crawl } from '../src/lib/crawl/facts.ts';
+import { nameAll } from '../src/lib/crawl/names.ts';
 import {
 	addressInfo,
 	fileToSnes,
@@ -26,6 +27,8 @@ function check(label, actual, expected) {
 }
 
 const fetchDefinition = async (def) => JSON.parse(readFileSync(`static/${def.url}`, 'utf8'));
+const human = JSON.parse(readFileSync('src/lib/crawl/human-names.json', 'utf8'));
+const mapNames = JSON.parse(readFileSync('src/lib/crawl/map-names.json', 'utf8')).maps;
 
 // Address math doesn't need a ROM.
 console.log('address helpers');
@@ -119,6 +122,34 @@ for (const path of process.argv.slice(2)) {
 	const exits = facts.maps.reduce((n, m) => n + m.entrances.length, 0);
 	console.log(`  crawl: ${ms} ms, ${setters} switches set by events, ${checked} checked by scripts, ${exits} map exits`);
 	check('crawl found map exits', exits > 1000, true);
+
+	// Every "is ON" check in a trigger/NPC script should wait on a switch some event turns ON.
+	// This is how the corrected decode shows itself: Python's reading left 234 of 873 waiting
+	// on switches nothing sets.
+	const setOn = new Set([...facts.switchSetters].filter(([, l]) => l.some((x) => x.state === 'ON')).map(([id]) => id));
+	let onChecks = 0;
+	let orphanOn = 0;
+	for (const [id, list] of facts.switchCheckers) {
+		for (const c of list) if (c.state === 'ON') { onChecks++; if (!setOn.has(id)) orphanOn++; }
+	}
+	console.log(`  ${onChecks} "is ON" switch checks, ${orphanOn} on switches no event turns ON`);
+	if (info.exactMatch) check('every "is ON" check has a setter', orphanOn, 0);
+
+	const t1 = performance.now();
+	const names = nameAll(rom, facts, { human, mapNames });
+	const named = (list) => list.filter(Boolean).length;
+	console.log(
+		`  names: ${Math.round(performance.now() - t1)} ms; events ${named(names.events)}, triggers ${named(names.triggers)},` +
+			` NPCs ${named(names.npcs)}, event switches ${named(names.eventSwitches)}`
+	);
+	check('event 16 keeps its human name', names.events[16]?.text, 'Game Start');
+	check('event switch 12 keeps its human name', names.eventSwitches[12]?.text, 'Obtained Cornago Jar');
+	if (info.exactMatch) {
+		// $A0 picks from the running NPC's own dialog list (NPC 131 here), not global dialog 6.
+		check('event 88 quotes NPC 131 dialog', names.events[88]?.tier === 'npc-dialog' && /dragon/.test(names.events[88].text), true);
+		// The battle command takes an event battle group ($7F mask): group 24 is FlyingKillr.
+		check('event 218 battle names group 24', /FlyingKillr/.test(names.events[218]?.text ?? ''), true);
+	}
 
 	const s16 = rom.eventScript.item(16);
 	console.log(`  event 16 "${rom.stringTable.eventScript.string[16]?.fString()}" at ${formatSnes(fileToSnes(s16.range.begin + rom.eventScript.range.begin, 'hiROM'))}:`);

@@ -32,18 +32,33 @@ npm run vendor [-- <tools>] # re-copy the ff6tools ROM layer and definition
 
 On Windows with Git Bash, give `npm run smoke` a `C:/...` path.
 
+Crawler checks (run with node directly):
+
+```bash
+node scripts/parity-crawl.mjs <RPGe rom> <ffv-decomp/generated-data>  # facts vs the Python crawler
+node scripts/names-diff.mjs <rom> [out.tsv] [ffv_event_switches json]  # new names vs shipped labels
+```
+
 ## Layout
 
 ```
 scripts/
   vendor-ff6tools.mjs   copies ff6tools rom/*.js + ff5-script.js into one ES module
-  smoke-rom.mjs         ROM load checks (address math, counts, labels, full event decode)
+  smoke-rom.mjs         ROM load checks (address math, counts, labels, full event decode, crawl, names)
+  parity-crawl.mjs      crawler facts vs the Python crawler's generated-data
+  names-diff.mjs        crawler names vs the labels shipped in ff5u-sfc.json
+  extract-human-names.mjs  hand-written labels from the pre-crawler ff5u-sfc.json -> human-names.json
+  extract-map-names.py  short map names from the Python scripts -> map-names.json
 src/lib/
   ff6tools/ff6tools.js  GENERATED: the ff6tools ROM layer as a module. Don't edit.
   rom/address.ts        SNES address <-> file offset (HiROM and LoROM)
   rom/definitions.ts    built-in definitions and their CRC32s
   rom/load.ts           header strip, CRC match, decode
   rom/objects.ts        typed helpers over the ff6tools object graph
+  crawl/facts.ts        crawler part 1: facts and reverse links (who sets/checks/calls what)
+  crawl/names.ts        crawler part 2: names with a tier and a reason for each
+  crawl/text.ts         dialog text cleanup and snippets
+  crawl/analyze.ts      crawl + names for the app
   stores/rom.ts         the loaded ROM as a Svelte store
   components/Addr.svelte       address with hover tooltip
   components/RomPicker.svelte  drag-and-drop ROM picker

@@ -33,6 +33,11 @@ export interface EventFacts {
 	fileOffset: number;
 	size: number;
 	dialogs: number[];
+	/**
+	 * Every dialog the event shows, in script order. 'npc' is $A0 "Show NPC Dialogue":
+	 * its id is a 1-based position in the running NPC's own dialog list, not a dialog id.
+	 */
+	dialogRefs: { kind: 'dialog' | 'yesNo' | 'npc'; id: number }[];
 	switchSets: SwitchRef[];
 	npcSwitchSets: SwitchRef[];
 	/** Events this one calls (Call Subroutine, timer events). */
@@ -41,7 +46,25 @@ export interface EventFacts {
 	/** Maps this event sends the party to. */
 	mapChanges: number[];
 	shops: number[];
+	/** Inn price index (0 = 10 gil ... 7 = 80 gil). */
+	inns: number[];
+	cutscenes: number[];
+	/** Coarse command groups present, for describing events with no dialog. */
+	features: EventFeature[];
 	commandCount: number;
+}
+
+export type EventFeature = 'item' | 'objects' | 'party' | 'sound' | 'fade' | 'battleSwitch' | 'tiles';
+
+// Opcode ranges, as in name_events.py: $00-$6F move the party, $80-$9F act on objects.
+function featureOf(op: number): EventFeature | null {
+	if (op <= 0x6f) return 'party';
+	if (op >= 0x80 && op <= 0x9f) return 'objects';
+	if (op === 0xa6 || op === 0xa7) return 'battleSwitch';
+	if (op === 0xaa || op === 0xab) return 'item';
+	if (op === 0xb4 || op === 0xb5) return 'sound';
+	if (op === 0xc3 || op === 0xc4) return 'fade';
+	return null;
 }
 
 export interface ScriptFacts {
@@ -117,19 +140,38 @@ function readEvent(rom: any, i: number): EventFacts {
 		fileOffset: arr.range.begin + script.range.begin,
 		size: script.range.end - script.range.begin,
 		dialogs: [],
+		dialogRefs: [],
 		switchSets: [],
 		npcSwitchSets: [],
 		calls: [],
 		battles: [],
 		mapChanges: [],
 		shops: [],
+		inns: [],
+		cutscenes: [],
+		features: [],
 		commandCount: script.command.length
 	};
+	const features = new Set<EventFeature>();
 	for (const c of script.command) {
+		const feature = featureOf(v(c, 'opcode'));
+		if (feature) features.add(feature);
+		if (c.key === 'mapBackground') features.add('tiles');
+		if (c.key === 'objectPositionAbs' || c.key === 'objectPositionRel') features.add('objects');
 		switch (c.key) {
 			case 'dialog':
 			case 'dialogYesNo':
 				f.dialogs.push(v(c, 'dialog'));
+				f.dialogRefs.push({ kind: c.key === 'dialog' ? 'dialog' : 'yesNo', id: v(c, 'dialog') });
+				break;
+			case 'npcDialog':
+				f.dialogRefs.push({ kind: 'npc', id: v(c, 'dialog') });
+				break;
+			case 'inn':
+				f.inns.push(v(c, 'price'));
+				break;
+			case 'cutscene':
+				f.cutscenes.push(v(c, 'cutscene'));
 				break;
 			case 'switch':
 				// onOff: 0 = On, 1 = Off (after FF5Script.didDisassemble)
@@ -153,6 +195,7 @@ function readEvent(rom: any, i: number): EventFacts {
 				break;
 		}
 	}
+	f.features = [...features];
 	return f;
 }
 
