@@ -53,7 +53,7 @@
 		{@const rom = $romStore.loaded.rom}
 		<EntityHeader {ref} {entry} mode={$romStore.loaded.info.mode} />
 		{#if ref.kind === 'event'}
-			<EventDetail id={ref.id} {analysis} {rom} />
+			<EventDetail id={ref.id} {analysis} {rom} mode={$romStore.loaded.info.mode} />
 		{:else if ref.kind === 'trigger'}
 			<TriggerDetail id={ref.id} {analysis} />
 		{:else if ref.kind === 'npc'}

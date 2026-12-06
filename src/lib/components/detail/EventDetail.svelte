@@ -2,9 +2,12 @@
 	/* eslint-disable @typescript-eslint/no-explicit-any */
 	import EntityLink from '$lib/components/EntityLink.svelte';
 	import Section from './Section.svelte';
+	import ScriptView from './ScriptView.svelte';
+	import { readEvent } from '$lib/script/readable.ts';
+	import type { MapMode } from '$lib/rom/address.ts';
 	import type { Analysis } from '$lib/crawl/analyze.ts';
 
-	let { id, analysis, rom }: { id: number; analysis: Analysis; rom: any } = $props();
+	let { id, analysis, rom, mode }: { id: number; analysis: Analysis; rom: any; mode: MapMode } = $props();
 	const f = $derived(analysis.facts);
 	const e = $derived(f.events[id]);
 	const runBy = $derived(f.eventRunBy.get(id) ?? []);
@@ -16,7 +19,7 @@
 			return [];
 		}
 	});
-	const hexBytes = (c: any) => [...(c.data as Uint8Array)].map((b) => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+	const script = $derived(readEvent({ rom, facts: analysis.facts, eventId: id }));
 	const onOff = (s: string) => (s === 'ON' ? 'text-emerald-700 dark:text-emerald-400' : 'text-stone-600 dark:text-stone-300');
 </script>
 
@@ -86,15 +89,6 @@
 	{/if}
 
 	<Section title="Script" count={commands.length}>
-		<p class="mb-2 text-xs text-stone-500">Raw commands as ff6tools decodes them. Readable steps come in the next sprint.</p>
-		<ol class="max-h-96 overflow-y-auto font-mono text-xs">
-			{#each commands as c, i (i)}
-				<li class="flex gap-3 py-0.5">
-					<span class="w-10 shrink-0 text-right text-stone-400">+{c.range.begin}</span>
-					<span class="min-w-0 flex-1">{c.name}</span>
-					<span class="shrink-0 text-stone-400">{hexBytes(c)}</span>
-				</li>
-			{/each}
-		</ol>
+		<ScriptView {script} fileOffset={e.fileOffset} {mode} />
 	</Section>
 {/if}

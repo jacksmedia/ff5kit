@@ -40,6 +40,7 @@ node scripts/names-diff.mjs <rom> [out.tsv] [ffv_event_switches json]  # new nam
 node scripts/test-relocate.mjs <RPGe rom>     # hack override layer on a synthetic moved table
 node scripts/test-search.mjs <RPGe rom>       # search: names, ids, kind prefixes, addresses, your labels
 node scripts/test-labels.mjs                  # label store: merge rules on import, per-definition sets
+node scripts/test-readable.mjs <RPGe rom>     # readable scripts: every byte covered, branch rules, sentences
 node scripts/build-anchors.mjs <RPGe rom>     # regenerate src/lib/rom/anchors.json
 ```
 
@@ -64,6 +65,7 @@ src/lib/
   rom/relocate.ts       hacks: tables moved (followed when safe) and table reads hooked
   entities.ts           the kinds of thing you can open (event, trigger, npc, switch, map, battle, dialog)
   search/index.ts       one flat index of names, labels, dialog and byte ranges; scoring
+  script/readable.ts    event scripts as readable steps, segments and the branches that reach them
   tiers.ts              what each naming tier means and how far to trust it
   stores/labels.ts      your labels and notes in localStorage, export/import as JSON
   components/detail/    one view per kind, linked to each other
